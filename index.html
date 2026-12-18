@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#16233C" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       // Sets html[data-theme] before first paint, so the page never
       // flashes. A reload lands at the top (Mann, 2026-09-04: "I would
@@ -16,13 +18,19 @@
           if (!location.hash) window.scrollTo(0, 0);
         } catch (e) {}
       })();
-      // His ruling 2026-09-14: "remove light theme - lets focus on
-      // regular first." Always dark, a stored 'theme' value (from before
-      // this ruling, or written later by anything that still calls
-      // ThemeContext's setter) is never read here. The toggle is off the
-      // header; light's CSS and ThemeContext/ThemeToggle stay in the
-      // tree, unused, so light can come back later.
-      document.documentElement.setAttribute('data-theme', 'dark');
+      // v6 (Apple design language, his word 2026-12-17): the page follows
+      // the device's own appearance, light or dark, the way apple.com
+      // does, and switches live when the device does. No toggle. This
+      // reverses the 2026-09-14 "always dark" ruling for this build; it
+      // is named in the v6 report for his call.
+      (function () {
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        var apply = function () {
+          document.documentElement.setAttribute('data-theme', mq && mq.matches ? 'dark' : 'light');
+        };
+        apply();
+        if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+      })();
       // English only (his word, 2026-10-20: "why is there a gujarati - drop
       // that - only english version of website"). html[lang] stays "en" as
       // written above; the browser-signal default and the ipapi.co lookup
@@ -51,31 +59,28 @@
         }
       })();
     </script>
-    <meta name="description" content="AI strategy for regulated financial services. Platform rollout at Morgan Stanley, and agentic systems shipped daily." />
+    <meta name="description" content="A versatile leader delivering into regulated financial services: platform release, adoption, and enablement. Agentic systems shipped daily." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Mann Patel, AI Strategist" />
-    <meta property="og:description" content="AI strategy for regulated financial services. Platform rollout at Morgan Stanley, and agentic systems shipped daily." />
-    <meta property="og:image" content="https://mannp.com/og/mannp-com-preview-2026.png" />
+    <meta property="og:title" content="Mann Patel" />
+    <meta property="og:description" content="A versatile leader delivering into regulated financial services: platform release, adoption, and enablement. Agentic systems shipped daily." />
+    <meta property="og:image" content="https://mannp.com/og/mannp-com-preview-2026-12.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mann Patel, AI Strategist" />
+    <meta property="og:image:alt" content="Mann Patel" />
     <meta property="og:url" content="https://mannp.com/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mann Patel, AI Strategist" />
-    <meta name="twitter:description" content="AI strategy for regulated financial services. Platform rollout at Morgan Stanley, and agentic systems shipped daily." />
-    <meta name="twitter:image" content="https://mannp.com/og/mannp-com-preview-2026.png" />
+    <meta name="twitter:title" content="Mann Patel" />
+    <meta name="twitter:description" content="A versatile leader delivering into regulated financial services: platform release, adoption, and enablement. Agentic systems shipped daily." />
+    <meta name="twitter:image" content="https://mannp.com/og/mannp-com-preview-2026-12.png" />
     <link rel="canonical" href="https://mannp.com/" />
-    <!-- Site icon is the pixel art headshot (Mann, 2026-09-03), replacing the sun.
-         Ring cleanup 2026-09-13 (Phase 15): new files, --ring conic gradient
-         added around the circle; old favicon-32/mann-192/mann-512/mann-apple-touch
-         left in place, unreferenced. -->
+    <!-- Site icons: his real headshot in a blue ring (2026-12-17). -->
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-ring-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-ring-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-ring-512.png" />
     <link rel="apple-touch-icon" href="/icon-ring-180.png" />
     <title>Mann Patel</title>
-    <script type="module" crossorigin src="/assets/index-BrQIinnt.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-C_5R7pdp.css">
+    <script type="module" crossorigin src="/assets/index-BZ8zlGwz.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-H3Or72Q2.css">
   </head>
   <body>
     <div id="root"></div>
