@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
     <script>
       // Sets html[data-theme] before first paint, so the page never
       // flashes. A reload lands at the top (Mann, 2026-09-04: "I would
@@ -18,18 +17,20 @@
           if (!location.hash) window.scrollTo(0, 0);
         } catch (e) {}
       })();
-      // v6 (Apple design language, his word 2026-12-17): the page follows
-      // the device's own appearance, light or dark, the way apple.com
-      // does, and switches live when the device does. No toggle. This
-      // reverses the 2026-09-14 "always dark" ruling for this build; it
-      // is named in the v6 report for his call.
+      // Dark by default (his word 2026-12-18: "i want dark theme default"),
+      // on every device. Light only when the visitor picks it from the
+      // Light Mode switch in the hamburger menu ("if want light mode it
+      // would have to be after hamburger"); that choice is stored under
+      // 'mp-theme'. The older 'theme' key is ignored on purpose: the
+      // 12/17 build saved whatever the device was, which would otherwise
+      // keep light-device visitors in light.
       (function () {
-        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var apply = function () {
-          document.documentElement.setAttribute('data-theme', mq && mq.matches ? 'dark' : 'light');
-        };
-        apply();
-        if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+        var t = 'dark';
+        try { if (localStorage.getItem('mp-theme') === 'light') t = 'light'; } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : '#000000');
       })();
       // English only (his word, 2026-10-20: "why is there a gujarati - drop
       // that - only english version of website"). html[lang] stays "en" as
@@ -79,8 +80,8 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-ring-512.png" />
     <link rel="apple-touch-icon" href="/icon-ring-180.png" />
     <title>Mann Patel</title>
-    <script type="module" crossorigin src="/assets/index-DGAEFPrK.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BnafUx0M.css">
+    <script type="module" crossorigin src="/assets/index-DhAuwCD-.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DR-K-8DJ.css">
   </head>
   <body>
     <div id="root"></div>
